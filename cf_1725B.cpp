@@ -20,6 +20,7 @@ void solve(vector<long long>&v, long long int d)
     {
         if(j-i > num[j]-1 )
         {
+            if(num[j]*v[j] <= d)continue;
             i+=num[j]-1;
             j--;
             c++;
