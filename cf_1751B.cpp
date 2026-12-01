@@ -6,9 +6,12 @@ typedef long long ll;
 void solve(ll n, ll k, ll b, ll s)
 {
     vector<ll>v(n);
-    v[0] = b*k;
+    v[0] += b*k;
     int i, j;
     ll rem = s-b*k;
+    ll h = min(rem, k-1);
+    v[0] = h;
+    rem -=h;
     for(i=0, j=1; rem>0 &&j<n; i++, j++)
     {
         ll g = min(rem, k-1);
