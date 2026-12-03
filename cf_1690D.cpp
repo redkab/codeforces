@@ -12,10 +12,10 @@ void solve(string &s, int k)
         if(s[i] == 'W')w++;
         v[i] = w;
     }
-    int ans = v[k-1];
+    int ans = k-v[k-1];
     for(int i=1; i+k-1<n; i++)
     {
-        int r = v[i+k-1] - v[i];
+        int r = k-(v[i+k-1] - v[i]);
         ans = min(ans, r);
     }
     cout<<ans<<'\n';
