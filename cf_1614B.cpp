@@ -27,7 +27,7 @@ void solve(vector<pair<int, int>>&v, vector<int>&a)
         }
     }
     long long s=0;
-    for(int i=0; i<=n; i++)s += 1LL*pos[i]*a[i];
+    for(int i=0; i<=n; i++)s += 2LL*abs(pos[i])*a[i];
     cout<<s<<'\n';
     for(int i=0; i<=n; i++)
     {
