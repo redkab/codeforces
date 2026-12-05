@@ -1,5 +1,6 @@
 #include<iostream>
 #include<vector>
+#include<algorithm>
 #include<utility>
 using namespace std;
 #define vpii vector<pair<int, int>>
