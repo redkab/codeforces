@@ -27,6 +27,8 @@ void solve(vpii &u, vpii &d, vpii &l, vpii &r)
 }
 int main()
 {
+    ios_base::sync_with_stdio(0);
+    cin.tie(NULL);
     int t;
     cin>>t;
     while(t--)
@@ -41,6 +43,7 @@ int main()
             cin>>x;
             d.push_back({x, 0});
         }
+        cin>>k;
         for(int i=0; i<k; i++)
         {
             cin>>x;
@@ -53,6 +56,7 @@ int main()
             cin>>x;
             l.push_back({0, x});
         }
+        cin>>k;
         for(int i=0; i<k; i++)
         {
             cin>>x;
