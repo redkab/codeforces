@@ -3,6 +3,18 @@
 #include<algorithm>
 using namespace std;
 
+void solve(vector<int>&v)
+{
+    for(int i=0; i<v.size(); i++)
+    {
+        if(v[i] != i+1)
+        {
+            cout<<i+1<<'\n';
+            return;
+        }
+    }
+    cout<<v.size()+1<<'\n';
+}
 int main()
 {
     int n;
@@ -10,12 +22,5 @@ int main()
     vector<int>v(n);
     for(int  &i:v)cin>>i;
     sort(v.begin(), v.end());
-    for(int i=0; i<n; i++)
-    {
-        if(v[i] != i+1)
-        {
-            cout<<i+1<<'\n';
-            break;
-        }
-    }
+    solve(v);
 }
