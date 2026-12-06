@@ -2,17 +2,17 @@
 #include<vector>
 #include<map>
 using namespace std;
-void solve(vector<int>&v)
+void solve(vector<long long int>&v)
 {
     int n = v.size();
-    vector<int>pre(n), suf(n);
-    int s=0;
+    vector<long long int>pre(n), suf(n);
+    long long int s=0;
     for(int i=0; i<n; i++)
     {
         s += v[i];
         pre[i] = s;
     }
-    map<int, int>m;
+    map<long long int, long long int>m;
     s=0;
     for(int i=n-1; i>=0; i--)
     {
@@ -21,18 +21,24 @@ void solve(vector<int>&v)
        m[suf[i]]++;
     } 
     int c=0;
+    m[suf[0]]--;
     for(int i=0; i<n-1; i++)
     {
         m[suf[i+1]]--;
-        if(s == -1 && pre[i] == -1)
+        if(pre[i] == -1)
         {
-            c+=n-i-1;
+            if(s == -1)
+            {
+                c += n - i - 2;
+            }
             continue;
         }
-        if(pre[i] == -1)continue;
-        if((s-pre[i])%(pre[i] + 1))continue;
-        if(m.find((s-pre[i])/(pre[i] + 1)) != m.end())c+= m[suf[i]]; 
+        if((s-pre[i])%(pre[i]+1))continue;
+        long long x = (s - pre[i])/(pre[i] + 1);
+
+        if(m.find(x) != m.end())c += m[x];
     }
+
     cout<<c<<'\n';
 }
 
@@ -46,8 +52,8 @@ int main()
     {
         int n;
         cin>>n;
-        vector<int>v(n);
-        for(int  &i:v)cin>>i;
+        vector<long long int>v(n);
+        for(long long int  &i:v)cin>>i;
         solve(v);
     }
 }
