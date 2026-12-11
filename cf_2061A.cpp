@@ -12,7 +12,7 @@ void solve(vector<int>&v)
     }
     if(e==0)
     {
-        cout<<0<<'\n';
+        cout<<o-1<<'\n';
         return;
     }
     cout<<1+o<<'\n';
