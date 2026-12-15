@@ -12,8 +12,8 @@ void solve(string &s)
         if(s[i] == s[i+1])
         {
             string x;
-            for(int j=0; j<=i; j++)x.push_back(s[i]);
-            for(int j=i+2; j<n; j++)x.push_back(s[i]);
+            for(int j=0; j<=i; j++)x.push_back(s[j]);
+            for(int j=i+2; j<n; j++)x.push_back(s[j]);
             ans.insert(x);
         }
     }
