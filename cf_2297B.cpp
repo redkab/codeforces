@@ -37,16 +37,6 @@ void solve(long long int a, long long int b)
         cout<<-1<<'\n';
         return;
     }
-    if(a==1)
-    {
-        cout<<b<<'\n';
-        return;
-    }
-    if(b==1)
-    {
-        cout<<b<<'\n';
-        return;
-    }
     long long g = gcd(a, b);
     long long x, y;
     x = a/g, y=b/g;
@@ -64,7 +54,7 @@ void solve(long long int a, long long int b)
         }
     }
     vector<long long>d;
-    if(p.size()>1)p.push_back(x);
+    if(x>1)p.push_back(x);
 
     for(long long i=2; i*i<=y; i++)
     {
@@ -77,18 +67,18 @@ void solve(long long int a, long long int b)
             }
         }
     }
-    if(d.size()>1)d.push_back(y);
+    if(y>1)d.push_back(y);
 
 
     vector<long long int>cand;
     for(long long int pr : p)
     {
-        long long int k= help(lcm(a, b), pr);
+        long long int k= help(g, pr);
         cand.push_back( power(pr, k+1));
     }
     for(long long int pr : d)
     {
-        long long int k= help(lcm(a, b), pr);
+        long long int k= help(g, pr);
         cand.push_back( power(pr, k+1));
     }
     cout<<*min_element(cand.begin(), cand.end())<<'\n';
