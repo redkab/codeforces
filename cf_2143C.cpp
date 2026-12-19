@@ -24,14 +24,14 @@ void solve(vector<vector<int>>al)
             dfs(i, al, vis, stk);
         }
     }
-    vector<int>ans;
+    vector<int>ans(n+1);
     int a=1;
     while(!stk.empty())
     {
         ans[stk.top()] = a++;
         stk.pop();
     }
-    for(int x:ans)cout<<x<<' ';
+    for(int i=1; i<=n; i++)cout<<ans[i]<<' ';
     cout<<'\n';
 }
 
