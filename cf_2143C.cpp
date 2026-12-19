@@ -25,9 +25,10 @@ void solve(vector<vector<int>>al)
         }
     }
     vector<int>ans;
+    int a=1;
     while(!stk.empty())
     {
-        ans.push_back(stk.top());
+        ans[stk.top()] = a++;
         stk.pop();
     }
     for(int x:ans)cout<<x<<' ';
