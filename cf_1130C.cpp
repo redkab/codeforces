@@ -66,9 +66,9 @@ int main()
     pair<int, int>src, dest;
     int a,b , c, d;
     cin>>a>>b;
-    src = {a, b};
+    src = {a-1, b-1};
     cin>>c>>d;
-    dest = {c, d};
+    dest = {c-1, d-1};
     for(int i=0; i<n; i++)
     {
         string x;
