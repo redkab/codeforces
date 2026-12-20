@@ -1,70 +1,79 @@
-#include<bits/stdc++.h>
+#include<iostream>
+#include<vector>
+#include<queue>
+#include<utility>
 using namespace std;
+
+int dr[4] = {0, 0, 1, -1};
+int dc[4] = {1, -1, 0, 0};
+
 int dist(pair<int, int>a, pair<int, int>b)
 {
-    return (a.first - b.first)*(a.first-b.first) + (a.second - b.second)*(a.second - b.second);
+    return (a.first- b.first)*(a.first-b.first) + (a.second-b.second)*(a.second - b.second);
 }
 
-//bool isEdge(int r, int c);
-
-vector<pair<int, int>>bfs(vector<vector<int>>&grid, vector<vector<bool>>&vis, int sr, int sc)
+vector<pair<int, int>> bfs(vector<string>&g, pair<int, int>s, vector<vector<bool>>&vis)
 {
-    int n = grid.size();
-    queue<int>qr;
-    queue<int>qc;
-    qr.push(sr);
-    qc.push(sc);
-    int nr, nc, r, c;
-    vis[sr][sc] = 1;
-    int dr[4] = {0, 0, 1, -1};
-    int dc[4] = {1, -1, 0, 0};
-    vector<pair<int, int>>v;
-    while(!qr.empty())
+    queue<pair<int, int>>q;
+    q.push(s);
+    int n = g.size();
+
+    vis[s.first][s.second] = 1;
+    vector<pair<int, int>>ans;
+    while(!q.empty())
     {
-        r = qr.front();
-        c = qc.front();
-        v.push_back({r, c});
-        qr.pop();
-        qc.pop();
+        pair<int, int>x = q.front();
+        q.pop();
+        ans.push_back(x);
+        int r = x.first, c = x.second;
         for(int i=0; i<4; i++)
         {
-            nr = r + dr[i];
-            nc = c + dc[i];
-            if(nr>=0 && nr<n && nc>=0 && nc<n  &&grid[nr][nc] && !vis[nr][nc])
+            int nr = r + dr[i];
+            int nc = c + dc[i];
+            if(nr>=0 && nr<n && nc>=0 && nc<n && g[nr][nc] == '0' && !vis[nr][nc])
             {
                 vis[nr][nc] = 1;
-                qr.push(nr);
-                qc.push(nc);
+                q.push({nr, nc});
             }
         }
     }
-    return v;
+    return ans;
+} 
+
+void solve(vector<string>&v, pair<int, int>s, pair<int, int>d)
+{
+    int ans = 1e9;
+    int n = v.size();
+    vector<vector<bool>>vis(n, vector<bool>(n));
+    vector<pair<int, int>>x = bfs(v, s, vis), y = bfs(v, d, vis);
+    for(auto a : x)
+    {
+        for(auto b:y)
+        {
+            ans= min(ans, dist(a, b));
+        }
+    }
+    cout<<ans<<'\n';
 }
 
-void printVec(vector<pair<int, int>>&v)
-{
-    for(int i=0; i<v.size(); i++)
-    {
-        cout<<v[i].first<<' '<<v[i].second<<'\n';
-    }
-}
 
 
 int main()
 {
     int n;
     cin>>n;
-    vector<vector<int>>grid(n, vector<int>(n));
-    vector<vector<bool>>vis(n, vector<bool>(n));
+    vector<string>v(n);
+    pair<int, int>src, dest;
+    int a,b , c, d;
+    cin>>a>>b;
+    src = {a, b};
+    cin>>c>>d;
+    dest = {c, d};
     for(int i=0; i<n; i++)
     {
-        for(int j=0; j<n; j++)
-        {
-            cin>>grid[i][j];
-        }
+        string x;
+        cin>>x;
+        v[i] = x;
     }
-    vector<pair<int, int>>p = bfs(grid,vis,0,0);
-    printVec(p);
-
+    solve(v, src, dest);
 }
-
