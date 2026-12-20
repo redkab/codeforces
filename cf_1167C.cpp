@@ -57,6 +57,7 @@ int main()
     init(n);
     for(int i=0; i<m; i++)
     {
+        if(v[i].empty())continue;
         int p = v[i][0];
         for(int j=1; j<v[i].size(); j++)
         {
@@ -64,7 +65,7 @@ int main()
         }
     }
 
-    for(int i=0; i<=n; i++)
+    for(int i=1; i<=n; i++)
     {
         cout<<getSize(i)<<' ';
     }
