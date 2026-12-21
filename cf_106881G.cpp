@@ -8,7 +8,7 @@ int dist(pair<int, int>p)
     int l = p.first, r=p.second;
     if(l<0 && r>0)
     {
-        return 2*(l+r);
+        return 2*(abs(l)+ abs(r));
     }
     if(l<0 && r<0)
     {
@@ -17,17 +17,21 @@ int dist(pair<int, int>p)
     else return 2*r;
 }
 
-void solve(map<int, int>&m, int cap)
+void solve(map<long long int, long long int>&m, long long int cap)
 {
-    int n = m.size();
-    vector<pair<int, int>>v(n+1);
-    pair<int, int>p = {0, m[1]};
-    v[1] = p;
-    for(int i=2; i<=n; i++)
+    long long int n = m.size();
+    vector<pair<long long int, long long int>>v(n+1);
+    pair<long long int, long long int>p = {0, 0};
+    for(long long int i=1; i<=n; i++)
     {
-        int pos = m[i];
-        int l = p.first, r = p.second;
-        if(l<=pos && pos<=r)continue;
+        long long int pos = m[i];
+        long long int l = p.first, r = p.second;
+        if(l<=pos && pos<=r)
+        {
+            v[i] = p;
+            continue;
+        }
+
         if(pos<l)
         {
             p = {pos, r};
@@ -39,7 +43,7 @@ void solve(map<int, int>&m, int cap)
             v[i] = p;
         }
     }
-    int ans = 0;
+    long long int ans = 0;
     for(int i=1; i<=n; i++)
     {
         if(dist(v[i]) <= cap)ans = i;
@@ -50,12 +54,12 @@ void solve(map<int, int>&m, int cap)
 
 int main()
 {
-    int n, t;
+    long long int n, t;
     cin>>n>>t;
-    map<int, int>m;
+    map<long long int, long long int>m;
     for(int i=1; i<=n; i++)
     {
-        int x;
+        long long int x;
         cin>>x;
         m[i] = x;
     }
