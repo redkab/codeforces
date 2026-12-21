@@ -5,16 +5,8 @@ using namespace std;
 
 long long int dist(pair<long long int, long long int>p)
 {
-    int l = p.first, r=p.second;
-    if(l<0 && r>0)
-    {
-        return 2*(abs(l)+ abs(r));
-    }
-    if(l<0 && r<0)
-    {
-        return 2*l;
-    }
-    else return 2*r;
+    long long int l = p.first, r=p.second;
+    return 2LL*(r-l);
 }
 
 void solve(map<long long int, long long int>&m, long long int cap)
