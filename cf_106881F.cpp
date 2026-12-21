@@ -4,6 +4,7 @@
 #include<utility>
 #include<algorithm>
 #include<numbers>
+#include<iomanip>
 #define ld long double
 using namespace std;
 
@@ -46,9 +47,9 @@ void solve(vector<pair<ld, ld>>&v)
     for(int i=0; i<s-1; i++)
     {
         ld ds = (pts[i].first -pts[i+1].first)*(pts[i].first - pts[i+1].first) + (pts[i].second - pts[i+1].second)*(pts[i].second - pts[i+1].second);
-        dist += ds;
+        dist += sqrt(ds);
     }
-    cout<<dist<<'\n';
+    cout<<fixed<<setprecision(15)<<dist<<'\n';
 }
 
 int main()
