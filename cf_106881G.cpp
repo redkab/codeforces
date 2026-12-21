@@ -3,7 +3,7 @@
 #include<vector>
 using namespace std;
 
-int dist(pair<int, int>p)
+long long int dist(pair<long long int, long long int>p)
 {
     int l = p.first, r=p.second;
     if(l<0 && r>0)
