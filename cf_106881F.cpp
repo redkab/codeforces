@@ -21,7 +21,7 @@ pair<ld, ld>fop(pair<ld, ld>p, ld t)
     con = f(x, y, t) *cos(t) * cos(t);
     ansx = tan(t) * con;
     ansy = -con;
-    return {ansx, ansy};
+    return {ansx+x, ansy+y};
 }
 
 
@@ -50,11 +50,6 @@ void solve(vector<pair<ld, ld>>&v)
     }
     cout<<dist<<'\n';
 }
-
-
-
-
-
 
 int main()
 {
