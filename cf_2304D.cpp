@@ -40,65 +40,40 @@ int owlLength(string &s)
 void solve(string &s, int k)
 {
     int n = s.length();
-    vector<int>ls;
-    int init = owlLength(s);
-    ls.push_back(init);
-    int tk=k;
-    string t = s;
-    int wpos=-1;
-
-    for(int i=n-2; i>=0; i--)
+    int lpos = -1;
+    for(int i=n-1; i>=0; i--)
     {
-        if(t[i] == 'w')
+        if(s[i] == 'i')
         {
-            wpos = i;
+            lpos = i;
             break;
         }
     }
-    if(wpos==-1)
+
+    int oc=0;
+    vector<int>v(n, 0);
+    for(int i=0; i<n; i++)
     {
-        t[wpos+1] = 'l';
-        tk--;
-        for(int i=wpos-1; i>=0 && tk>0; i--)
+        v[i] = oc;
+        if(s[i] == 'o')oc++;
+    }
+    int ans = owlLength(s);
+    for(int i=1; i<n-1; i++)
+    {
+        int av=k;
+        if(lpos == -1 || lpos <=i && av>0)
         {
-            if(t[i] != 'o' && tk>0)
-            {
-                t[i] = 'o';
-                tk--;
-            }
-            if(tk==0)break;
+            av--;
         }
-        int x = owlLength(t);
-        ls.push_back(x);
+        if(s[i] != 'w' && av>0)av--;
+        int os = min(i, v[i] + av);
+        int curr = os+2;
+        ans = max(ans, curr);
     }
-
-
-    if(k)
-    {
-        s[n-1] = 'l';
-        k--;
-    }
-
-    if(k)
-    {
-        s[n-2] = 'w';
-        k--;
-    }
-
-    for(int i=n-3; i>=0 && k>0; i--)
-    {
-        if(s[i] != 'o' && k>0)
-        {
-            s[i] = 'o';
-            k--;
-        }
-        if(k==0)break;
-    }
-
-    int newOwl = owlLength(s);
-    ls.push_back(newOwl);
-    cout<<*max_element(ls.begin(), ls.end())<<'\n';
+    cout<<ans<<'\n';
 }
+
+
 
 
 
