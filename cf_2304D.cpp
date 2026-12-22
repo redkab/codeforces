@@ -43,7 +43,7 @@ void solve(string &s, int k)
     int lpos = -1;
     for(int i=n-1; i>=0; i--)
     {
-        if(s[i] == 'i')
+        if(s[i] == 'l')
         {
             lpos = i;
             break;
@@ -61,11 +61,16 @@ void solve(string &s, int k)
     for(int i=1; i<n-1; i++)
     {
         int av=k;
-        if(lpos == -1 || lpos <=i && av>0)
+        if(lpos == -1 || lpos <=i )
         {
+            if(av==0)continue;
             av--;
         }
-        if(s[i] != 'w' && av>0)av--;
+        if(s[i] != 'w')
+        {
+            if(av==0)continue;
+            av--;
+        }
         int os = min(i, v[i] + av);
         int curr = os+2;
         ans = max(ans, curr);
