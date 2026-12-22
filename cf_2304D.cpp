@@ -72,8 +72,11 @@ void solve(string &s, int k)
             av--;
         }
         int os = min(i, v[i] + av);
-        int curr = os+2;
-        ans = max(ans, curr);
+        if(os>0)
+        {
+            int curr = os+2;
+            ans = max(ans, curr);
+        }
     }
     cout<<ans<<'\n';
 }
