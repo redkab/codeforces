@@ -5,9 +5,6 @@ using namespace std;
 
 void solve(int n, int s)
 {
-    int f = s/n;
-    int rem = s%n;
-    int ind = -1;
 
     if((n*(n+1))/2 > s)
     {
@@ -15,48 +12,25 @@ void solve(int n, int s)
         return;
     }
 
-    vector<int>v(n, f);
-    for(int i=0; i<n && rem>0; i++)
-    {
-        int inc = i+1;
-        v[i] += inc;
-        rem -= inc;
-        ind = i;
-    }
-    int front=ind+1, rear = n-1;
-    int d=1;
-    while(front <= rear)
-    {
-        v[front]+=d;
-        v[rear]-=d;
-        d++;
-        front++;
-        rear--;
-    }
-    map<int, int>freq;
-    int sum=0;
+    vector<int>v(n);
     for(int i=0; i<n; i++)
     {
-        freq[v[i]]++;
-        sum+= v[i];
-    }
-    if(freq.size()!=n)
-    {
-        cout<<-1<<'\n';
-        return;
-    }
-    if(s!=sum)
-    {
-        cout<<-1<<'\n';
-        return;
+        v[i] = i+1;
     }
 
-    for(int num : v)
+    int ex = s - (n*(n+1))/2;
+    int rem = ex%n;
+    int up = ex/n;
+    for(int i=0; i<n; i++)v[i] += up;
+    for(int i=n-1; i>= n-rem; i--)
     {
-        cout<<num<<' ';
+        v[i] ++;
     }
+
+    for(int num:v)cout<<num<<' ';
     cout<<'\n';
 }
+
 
 
 
