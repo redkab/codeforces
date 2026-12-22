@@ -3,7 +3,8 @@ using namespace std;
 
 void solve(int n)
 {
-    for(int i=1; i<=n; i++)
+    cout<<1<<' '<<1<<' ';
+    for(int i=3; i<=n; i++)
     {
         cout<<i<<' ';
     }
