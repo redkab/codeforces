@@ -10,7 +10,7 @@ void solve(int r, int p, int s)
     int full = min({r, p, s}), half, sing;
     r-=full, s-=full, p-=full;
     string f, h, x, ans;
-    if(!r)
+    if(!r && p>0)
     {
         f = "PSR";
         h = "PS";
@@ -27,7 +27,7 @@ void solve(int r, int p, int s)
             sing = p-s;
         }
     }
-    else if(!p)
+    else if(!p && s>0)
     {
         f = "SRP";
         h = "SR";
@@ -45,7 +45,7 @@ void solve(int r, int p, int s)
         }
     }
 
-    else if(!s)
+    else
     {
         f = "RPS";
         h = "RP";
@@ -67,7 +67,7 @@ void solve(int r, int p, int s)
 
     
 
-    cout<<f<<' '<<h<<' '<<x<<' '<<full<<' '<<half<<' '<<sing<<' '<<'\n';
+    //cout<<f<<' '<<h<<' '<<x<<' '<<full<<' '<<half<<' '<<sing<<' '<<'\n';
 
     for(int i=0; i<full; i++)
     {
