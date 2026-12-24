@@ -12,61 +12,60 @@ void solve(int r, int p, int s)
     string f, h, x, ans;
     if(!r)
     {
+        f = "PSR";
+        h = "PS";
         if(p<s)
         {
-            f = "PSR";
-            h = "PS";
             x = "S";
             half = p;
-            sing = p-s;
+            sing = s-p;
         }
         else
         {
-            f = "SRP";
-            h= "SP";
             x = "P";
             half = s;
-            sing = s-p;
+            sing = p-s;
         }
     }
     else if(!p)
     {
-        if(s<r)
+        f = "SRP";
+        h = "SR";
+        if(r<s)
         {
-            f = "SRP";
-            h = "SR";
-            x = "R";
-            half = s;
+            x = "S";
+            half = r;
             sing = s-r;
         }
         else
         {
-            f = "RPS";
-            h = "RS";
-            x = "S";
-            half = r;
+            x = "R";
+            half = s;
             sing = r-s;
         }
     }
+
     else if(!s)
     {
+        f = "RPS";
+        h = "RP";
+
         if(r<p)
         {
-            f = "RPS";
-            h = "RP";
             x = "P";
             half = r;
-            sing = r-p;
+            sing = p-r;
         }
         else
         {
-            f = "PSR";
-            h = "PR";
             x = "R";
             half = p;
-            sing = p-r;
+            sing = r-p;
         }
     }
+
+
+    
 
     cout<<f<<' '<<h<<' '<<x<<' '<<full<<' '<<half<<' '<<sing<<' '<<'\n';
 
