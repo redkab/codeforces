@@ -13,12 +13,19 @@ void solve(vector<long long>&v)
     }
 
     long long ops=0;
+    bool flag=0;
     while(m.size() <n)
     {
         for(auto &[a, b] : m)
         {
             long long  freq = b;
-            if(freq>1)
+            if(a==(1LL<<30LL))
+            {
+                ops += (freq*(freq-1))/2;
+                flag=1;
+                break;
+            }
+            else if(freq>1)
             {
                 long long kid = a + (a & (-a));
                 m[a] = 1;
@@ -26,6 +33,7 @@ void solve(vector<long long>&v)
                 ops += freq-1;
             }
         }
+        if(flag)break;
     }
     cout<<ops<<'\n';
 }
