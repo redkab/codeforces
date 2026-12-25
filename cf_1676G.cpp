@@ -22,7 +22,7 @@ void solve(vector<vector<int>>&al, string &s)
 {
     int n = v.size()-1, c=0;
     v.resize(n+1);
-    pair<int, int>x = countNodes(al, 1);
+    pair<int, int>x = countNodes(al, 1, s);
     for(int i=1; i<=n; i++)
     {
         if(v[i].first == v[i].second)c++;
@@ -47,8 +47,11 @@ int main()
             cin>>p;
             v[p].push_back(i);
         }
+        string x;
+        cin>>x;
         string s;
-        cin>>s;
+        s.push_back('x');
+        s+=x;
         solve(v, s);
     }
 }
