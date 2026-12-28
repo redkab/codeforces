@@ -17,6 +17,7 @@ void solve(ld px, ld py, ld ax, ld ay, ld bx, ld by)
     ans.push_back(max(dist(ax, ay, 0, 0), dist(ax, ay, px, py)));
     ans.push_back(max(dist(bx, by, 0, 0), dist(bx, by, px, py)));
     ans.push_back(max({(dist(ax, ay, bx, by))/2.00, dist(ax, ay, 0, 0), dist(bx, by, px, py)}));
+    ans.push_back(max({dist(ax, ay, bx, by)/2.00, dist(bx, by, 0, 0), dist(ax, ay, px, py) }));
     ld rad = *min_element(ans.begin(), ans.end());
     cout<<fixed<<setprecision(12)<<rad<<'\n';
 }
