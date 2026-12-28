@@ -3,8 +3,9 @@ using namespace std;
 
 void solve(int a)
 {
-    if(a%30==0 && a>=60)cout<<"YES\n";
-    else cout<<"NO\n";
+    if(360%(180-a))cout<<"NO\n";
+    else cout<<"YES\n";
+
 }
 
 int main()
