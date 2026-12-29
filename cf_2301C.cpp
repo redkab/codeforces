@@ -2,9 +2,10 @@
 #include<vector>
 using namespace std;
 
+vector<int>cnt(1048576, 0);
+
 void solve(vector<int>&v, int k)
 {
-    vector<int>cnt(1048576, 0);
     int f=0, ans=0;
 
     for(int i=19; i>=0; i--)
@@ -25,7 +26,12 @@ void solve(vector<int>&v, int k)
         {
             cnt[x&c] = 0;
         }
-
+        while(!cnt.empty())
+        {
+            int curr = cnt.back();
+            cnt.pop_back();
+            cnt[curr] = 0;
+        }
         if(flag)
         {
             f = c;
