@@ -55,15 +55,16 @@ int main()
         for(int j=0; j<x; j++)
         {
             cin>>l;
-            v[j].push_back(l);
+            v[i].push_back(l);
         }
     }
     DSU d(m+1);
     int c=0;
     for(int i=1; i<=n; i++)
     {
+        if(v[i].empty())continue;
         int l = v[i][0];
-        for(int j=1; i<v[i].size(); j++)
+        for(int j=1; j<v[i].size(); j++)
         {
             d.unite(l, v[i][j]);
         }
