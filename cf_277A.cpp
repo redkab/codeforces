@@ -56,7 +56,7 @@ int main()
             continue;
         }
         int l = v[i][0];
-        for(int j=1; i<s; i++)
+        for(int j=1; j<s; j++)
         {
             d.unite(l, v[i][j]);
         }
