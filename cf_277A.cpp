@@ -11,11 +11,10 @@ class DSU
         DSU(int n)
         {
             par.resize(n);
-            sz.resize(n);
-            for(int i=0; i<n; i++)
+            sz.resize(n,1);
+            for(int i = 1; i <= n; i++)
             {
                 par[i] = i;
-                sz[i] = 1;
             }
         }
 
@@ -48,6 +47,7 @@ int main()
     int n, m;
     cin>>n>>m;
     vector<vector<int>>v(n+1);
+    vector<bool>used(m+1);
     for(int i=1; i<=n; i++)
     {
         int x,l;
@@ -56,13 +56,18 @@ int main()
         {
             cin>>l;
             v[i].push_back(l);
+            used[l] = 1;
         }
     }
     DSU d(m+1);
     int c=0;
     for(int i=1; i<=n; i++)
     {
-        if(v[i].empty())continue;
+        if(v[i].empty())
+        {
+            c++;
+            continue;
+        }
         int l = v[i][0];
         for(int j=1; j<v[i].size(); j++)
         {
@@ -71,8 +76,7 @@ int main()
     }
     for(int i=1; i<=m; i++)
     {
-        if(d.find(i) == i)c++;
+        if(d.find(i) == i && used[i])c++;
     }
     cout<<c-1<<'\n';
 }
-
