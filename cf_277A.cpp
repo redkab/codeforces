@@ -32,11 +32,9 @@ class DSU
 
             if(a==b)return;
 
-            if(sz[a] <sz[b])
-            {
-                par[b] = a;
-                sz[b] += sz[a];
-            }
+            if(sz[a] <sz[b])swap(a, b);
+            par[b] = a;
+            sz[b] += sz[a];
         }
         int getSize(int x)
         {
@@ -65,7 +63,7 @@ int main()
     for(int i=1; i<=n; i++)
     {
         int l = v[i][0];
-        for(int j=1; i<v[j].size(); j++)
+        for(int j=1; i<v[i].size(); j++)
         {
             d.unite(l, v[i][j]);
         }
